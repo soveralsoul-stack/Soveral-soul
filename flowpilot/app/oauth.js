@@ -6,6 +6,17 @@
 
 const SCOPES = "instagram_business_basic,instagram_business_content_publish";
 
+// Escopos a mais, pedidos SÓ quando o link traz ?escopo=... (teste de comentários).
+// O fluxo padrão e a demo do App Review continuam pedindo apenas SCOPES.
+const ESCOPOS_EXTRAS = {
+  comentarios: "instagram_business_manage_comments",
+  "comentarios-mensagens": "instagram_business_manage_comments,instagram_business_manage_messages",
+};
+function scopesFor(escopo) {
+  const extra = ESCOPOS_EXTRAS[String(escopo || "")];
+  return extra ? `${SCOPES},${extra}` : SCOPES;
+}
+
 function redirectUri(req) {
   // Preferível: fixar o domínio canônico via env (evita "redirect_uri mismatch" em
   // previews/www/apex). Se não houver, deriva do host da requisição.
@@ -15,12 +26,12 @@ function redirectUri(req) {
   return `https://${host}/api/oauth/callback`;
 }
 
-function authUrl(req, state) {
+function authUrl(req, state, scopes) {
   const p = new URLSearchParams({
     client_id: process.env.INSTAGRAM_APP_ID || "",
     redirect_uri: redirectUri(req),
     response_type: "code",
-    scope: SCOPES,
+    scope: scopes || SCOPES,
     state: state || "",
   });
   return `https://www.instagram.com/oauth/authorize?${p.toString()}`;
@@ -63,4 +74,4 @@ async function getMe(token) {
   return r.json();
 }
 
-module.exports = { SCOPES, redirectUri, authUrl, exchangeCode, exchangeLong, getMe };
+module.exports = { SCOPES, scopesFor, redirectUri, authUrl, exchangeCode, exchangeLong, getMe };

@@ -20,6 +20,7 @@ module.exports = async (req, res) => {
     const clientKey = state || String(me.user_id || short.user_id || "");
     const saved = await kvSet(`igtoken:client:${clientKey}`, JSON.stringify({
       token: long.access_token, userId: me.user_id || short.user_id, username: me.username, at: new Date().toISOString(),
+      permissions: short.permissions || null,
     }));
     // registro do cliente dinâmico (captura igUserId/username automaticamente)
     await saveClient(clientKey, {
