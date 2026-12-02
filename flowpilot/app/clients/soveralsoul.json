@@ -268,6 +268,19 @@
       "caption": "",
       "from": "2026-11-22",
       "until": "2026-11-22"
+    },
+    {
+      "id": "banda-soveralsoul-reels",
+      "dow": 3,
+      "time": "14:00",
+      "type": "reels",
+      "media": [
+        "reels-banda-soveralsoul.mp4"
+      ],
+      "cover": "capa-banda-soveralsoul.jpg",
+      "caption": "Na sua empresa, cada setor toca uma música diferente?\n\nAqui a gente pensa como banda. O FlowPilot segura o ritmo das postagens, o SSHub junta os setores num sistema só e o SoulBot é a voz que atende o cliente no WhatsApp. Eu fico na guitarra: entendo a dor primeiro e depois monto a solução.\n\nQuando tudo se comunica, o cliente sente. Do anúncio até o vendedor, uma conversa só.\n\nE sim: o vídeo e o jingle foram feitos com IA.\n\nQuer aprender mais? Segue o perfil.\n\n#automacao #soveralsoul #chapeco #sistemas",
+      "from": "2026-12-02",
+      "until": "2026-12-02"
     }
   ]
 }
